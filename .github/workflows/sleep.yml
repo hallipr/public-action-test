@@ -1,0 +1,30 @@
+name: Full Processing Workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  job-one:
+    runs-on: ubuntu-slim
+    
+    steps:
+    - name: Run for 10 miutes
+      shell: pwsh
+      run: |
+        for ($i = 0; $i -lt 10; $i++) {
+          Write-Host 'Sleeping 1 minute'
+          Start-Sleep -Seconds 60
+        }
+        
+  job-two:
+    runs-on: ubuntu-slim
+    needs: job-one
+    
+    steps:
+    - name: Run for 20 miutes
+      shell: pwsh
+      run: |
+        for ($i = 0; $i -lt 20; $i++) {
+          Write-Host 'Sleeping 1 minute'
+          Start-Sleep -Seconds 60
+        }
